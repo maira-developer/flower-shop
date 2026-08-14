@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleur Iris — Flowers, in full colour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --cream:      #FBF2E4;
+    --cream-2:    #F5E9D6;
+    --ink:        #2A2015;
+    --ink-soft:   #6B5D4D;
+    --berry:      #8A1F3F;
+    --berry-deep: #59132A;
+    --blush:      #F0A9BC;
+    --blush-deep: #D97B93;
+    --marigold:   #E6A233;
+    --marigold-deep:#C77E1C;
+    --leaf:       #2E4B2C;
+    --leaf-2:     #4C6B41;
+    --paper:      #FFFDF9;
+
+    --display: "Fraunces", serif;
+    --body: "Work Sans", sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--body);
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1240px; margin:0 auto; padding:0 32px; }
+
+  h1,h2,h3,h4{ font-family:var(--display); font-weight:500; letter-spacing:-0.01em; }
+  .eyebrow{
+    font-family:var(--body); font-size:12.5px; font-weight:600; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--berry);
+  }
+
+  /* ---------- decorative blobs ---------- */
+  .blob{ position:absolute; border-radius:50%; filter:blur(2px); z-index:0; }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,242,228,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(42,32,21,.08);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px; max-width:1240px; margin:0 auto;
+  }
+  .logo{
+    font-family:var(--display); font-size:23px; font-weight:600; letter-spacing:.01em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{
+    width:10px; height:10px; border-radius:50%;
+    background:conic-gradient(var(--berry),var(--marigold),var(--blush),var(--leaf),var(--berry));
+  }
+  .nav-links{ display:flex; gap:36px; font-size:14.5px; font-weight:500; }
+  .nav-links a{ position:relative; padding:4px 0; color:var(--ink); }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; height:2px; width:0%;
+    background:var(--berry); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:600; letter-spacing:.01em;
+    padding:12px 22px; border-radius:100px; border:1.5px solid var(--ink);
+    background:var(--ink); color:var(--paper);
+    transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(42,32,21,.18); }
+  .btn.ghost{ background:transparent; color:var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:88px 0 40px;
+  }
+  .hero .blob-a{ width:520px; height:520px; top:-180px; right:-140px; background:radial-gradient(circle at 30% 30%, var(--blush), transparent 70%); opacity:.55; }
+  .hero .blob-b{ width:340px; height:340px; bottom:-140px; left:-100px; background:radial-gradient(circle at 60% 40%, var(--marigold), transparent 70%); opacity:.45; }
+
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(40px,5.6vw,72px); line-height:1.02; margin:18px 0 22px; color:var(--berry-deep);
+  }
+  .hero h1 em{ font-style:italic; color:var(--marigold-deep); font-weight:400; }
+  .hero p.lead{
+    font-size:18px; color:var(--ink-soft); max-width:440px; margin-bottom:34px;
+  }
+  .hero-cta{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:38px; }
+  .hero-note{ font-size:13.5px; color:var(--ink-soft); }
+
+  .hero-stats{ display:flex; gap:38px; }
+  .hero-stats div strong{ display:block; font-family:var(--display); font-size:26px; color:var(--leaf); }
+  .hero-stats div span{ font-size:12.5px; color:var(--ink-soft); }
+
+  .hero-art{ position:relative; }
+  .hero-art .frame{
+    position:relative; border-radius:26px; overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(89,19,42,.35);
+    transform:rotate(1.5deg);
+  }
+  .hero-art .frame img{ width:100%; height:640px; object-fit:cover; }
+  .hero-art .tag{
+    position:absolute; left:-26px; bottom:56px;
+    background:var(--paper); border-radius:16px; padding:16px 20px;
+    box-shadow:0 20px 40px -14px rgba(42,32,21,.28);
+    display:flex; align-items:center; gap:12px;
+    transform:rotate(-3deg);
+  }
+  .hero-art .tag .swatch{ width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,var(--berry),var(--blush)); flex:none; }
+  .hero-art .tag strong{ display:block; font-size:14px; font-family:var(--display); }
+  .hero-art .tag span{ font-size:12px; color:var(--ink-soft); }
+
+  /* ---------- palette strip (signature) ---------- */
+  .palette{
+    padding:78px 0 68px; position:relative;
+  }
+  .palette-head{ text-align:center; max-width:560px; margin:0 auto 46px; }
+  .palette-head h2{ font-size:clamp(30px,3.6vw,42px); margin-top:12px; color:var(--ink); }
+  .palette-head p{ color:var(--ink-soft); margin-top:12px; font-size:16px; }
+
+  .palette-row{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  .swatch-card{
+    position:relative; border-radius:22px; padding:26px 22px 22px;
+    min-height:220px; display:flex; flex-direction:column; justify-content:flex-end;
+    overflow:hidden; cursor:pointer;
+    transition:transform .3s ease, box-shadow .3s ease;
+    border:1px solid rgba(42,32,21,.06);
+  }
+  .swatch-card:hover{ transform:translateY(-8px); box-shadow:0 22px 40px -18px rgba(42,32,21,.3); }
+  .swatch-card h3{ font-size:20px; color:var(--paper); position:relative; z-index:2; }
+  .swatch-card p{ font-size:13px; color:rgba(255,253,249,.85); position:relative; z-index:2; margin-top:4px; }
+  .swatch-card .grain{
+    position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.42) 100%);
+  }
+  .swatch-card .bloomcount{
+    position:absolute; top:18px; right:20px; z-index:2;
+    font-family:var(--display); font-style:italic; font-size:14px; color:rgba(255,253,249,.8);
+  }
+  .sc-berry{ background:linear-gradient(150deg,var(--berry),var(--berry-deep)); }
+  .sc-blush{ background:linear-gradient(150deg,var(--blush),var(--blush-deep)); }
+  .sc-gold{ background:linear-gradient(150deg,var(--marigold),var(--marigold-deep)); }
+  .sc-leaf{ background:linear-gradient(150deg,var(--leaf-2),var(--leaf)); }
+
+  /* ---------- bouquet showcase ---------- */
+  .shop{ padding:70px 0 90px; background:var(--paper); border-top:1px solid rgba(42,32,21,.08); border-bottom:1px solid rgba(42,32,21,.08); }
+  .shop-head{
+    display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:44px; flex-wrap:wrap; gap:20px;
+  }
+  .shop-head h2{ font-size:clamp(28px,3.4vw,38px); margin-top:10px; }
+  .shop-head p{ color:var(--ink-soft); max-width:380px; font-size:15px; }
+
+  .shop-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .card{
+    border-radius:20px; overflow:hidden; background:var(--cream-2);
+    display:flex; flex-direction:column;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 24px 44px -20px rgba(42,32,21,.28); }
+  .card .imgwrap{ position:relative; aspect-ratio:4/5; overflow:hidden; }
+  .card .imgwrap img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+  .card:hover .imgwrap img{ transform:scale(1.06); }
+  .card .pricepill{
+    position:absolute; top:14px; right:14px; background:var(--paper);
+    padding:7px 13px; border-radius:100px; font-size:13px; font-weight:600;
+    box-shadow:0 6px 14px rgba(42,32,21,.16);
+  }
+  .card .body{ padding:20px 22px 24px; }
+  .card .body .kicker{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; }
+  .card.k-berry .kicker{ color:var(--berry); }
+  .card.k-blush .kicker{ color:var(--blush-deep); }
+  .card.k-ivory .kicker{ color:var(--marigold-deep); }
+  .card .body h3{ font-size:21px; margin:6px 0 8px; }
+  .card .body p{ font-size:14px; color:var(--ink-soft); margin-bottom:16px; }
+  .card .body a{ font-size:13.5px; font-weight:600; display:inline-flex; align-items:center; gap:6px; color:var(--ink); }
+  .card .body a svg{ transition:transform .2s ease; }
+  .card .body a:hover svg{ transform:translateX(4px); }
+
+  /* ---------- atelier / about ---------- */
+  .atelier{ padding:100px 0; position:relative; overflow:hidden; }
+  .atelier .blob-c{ width:420px; height:420px; top:-120px; right:-160px; background:radial-gradient(circle, var(--leaf-2), transparent 70%); opacity:.28; }
+  .atelier-grid{
+    display:grid; grid-template-columns:.95fr 1.05fr; gap:64px; align-items:center; position:relative; z-index:2;
+  }
+  .atelier-art{ position:relative; }
+  .atelier-art img{ border-radius:24px; width:100%; height:520px; object-fit:cover; box-shadow:0 30px 60px -24px rgba(46,75,44,.4); }
+  .atelier-art .ribbon{
+    position:absolute; bottom:-22px; right:-22px; background:var(--marigold);
+    color:var(--berry-deep); border-radius:18px; padding:18px 20px; width:190px;
+    box-shadow:0 20px 36px -16px rgba(199,126,28,.5);
+    transform:rotate(3deg);
+  }
+  .atelier-art .ribbon strong{ display:block; font-family:var(--display); font-size:22px; }
+  .atelier-art .ribbon span{ font-size:12.5px; }
+
+  .atelier-copy h2{ font-size:clamp(30px,3.8vw,44px); margin:14px 0 20px; color:var(--leaf); }
+  .atelier-copy p{ color:var(--ink-soft); font-size:16px; max-width:460px; margin-bottom:18px; }
+  .atelier-list{ margin-top:28px; display:flex; flex-direction:column; gap:16px; }
+  .atelier-list li{ list-style:none; display:flex; gap:14px; align-items:flex-start; }
+  .atelier-list .num{
+    font-family:var(--display); font-style:italic; color:var(--berry); font-size:19px; flex:none;
+    width:30px;
+  }
+  .atelier-list div strong{ display:block; font-size:15.5px; margin-bottom:2px; }
+  .atelier-list div span{ font-size:14px; color:var(--ink-soft); }
+
+  /* ---------- quote band ---------- */
+  .band{
+    background:linear-gradient(120deg,var(--berry) 0%, var(--berry-deep) 55%, #401021 100%);
+    color:var(--paper); padding:80px 0; text-align:center; position:relative; overflow:hidden;
+  }
+  .band .blob-d{ width:360px; height:360px; top:-140px; left:-80px; background:radial-gradient(circle,var(--marigold),transparent 70%); opacity:.35; }
+  .band blockquote{
+    font-family:var(--display); font-style:italic; font-weight:400;
+    font-size:clamp(24px,3.2vw,36px); max-width:760px; margin:0 auto 20px; position:relative; z-index:2;
+    line-height:1.4;
+  }
+  .band cite{ font-style:normal; font-size:13.5px; letter-spacing:.08em; text-transform:uppercase; opacity:.8; position:relative; z-index:2; }
+
+  /* ---------- footer / newsletter ---------- */
+  footer{ background:var(--leaf); color:var(--cream); padding:70px 0 30px; position:relative; overflow:hidden;}
+  .footer-top{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:40px;
+    padding-bottom:50px; border-bottom:1px solid rgba(251,242,228,.16);
+  }
+  .footer-top h3{ font-size:26px; margin-bottom:12px; }
+  .footer-top p{ color:rgba(251,242,228,.72); font-size:14.5px; max-width:280px; margin-bottom:20px;}
+  .subscribe{ display:flex; gap:0; max-width:320px; }
+  .subscribe input{
+    flex:1; border:1px solid rgba(251,242,228,.3); background:transparent; color:var(--cream);
+    padding:12px 16px; border-radius:100px 0 0 100px; font-size:14px; outline:none;
+  }
+  .subscribe input::placeholder{ color:rgba(251,242,228,.55); }
+  .subscribe button{
+    border:none; background:var(--marigold); color:var(--berry-deep); font-weight:600;
+    padding:0 20px; border-radius:0 100px 100px 0; cursor:pointer; font-size:14px;
+  }
+  .fcol h4{ font-size:13px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:16px; opacity:.75; font-weight:600;}
+  .fcol a{ display:block; font-size:14.5px; margin-bottom:11px; color:rgba(251,242,228,.85); }
+  .fcol a:hover{ color:var(--marigold); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-size:13px; color:rgba(251,242,228,.55);
+    flex-wrap:wrap; gap:12px;
+  }
+
+  @media (max-width:920px){
+    .nav-links{ display:none; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-art .frame img{ height:420px; }
+    .hero-art .tag{ left:10px; }
+    .palette-row{ grid-template-columns:repeat(2,1fr); }
+    .shop-grid{ grid-template-columns:1fr; }
+    .atelier-grid{ grid-template-columns:1fr; }
+    .atelier-art img{ height:360px; }
+    .footer-top{ grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><span class="dot"></span> Fleur Iris</div>
+    <nav class="nav-links">
+      <a href="#palette">Shop by colour</a>
+      <a href="#shop">Bouquets</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#footer">Visit</a>
+    </nav>
+    <a href="#shop" class="btn">Order flowers</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Islamabad · Cut fresh daily</span>
+      <h1>Colour, cut<br>straight from <em>the garden.</em></h1>
+      <p class="lead">Fleur Iris arranges in full colour — berry, blush, gold and green — so every bouquet reads like a little celebration, not a default.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn">Browse bouquets</a>
+        <a href="#palette" class="btn ghost">Shop by colour</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>120+</strong><span>stems in rotation</span></div>
+        <div><strong>4</strong><span>colour families</span></div>
+        <div><strong>Same-day</strong><span>local delivery</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="frame"><img src="hero-bouquet.jpg" alt="Peach garden roses and white anemones wrapped in cream paper"></div>
+      <div class="tag">
+        <div class="swatch"></div>
+        <div><strong>Blush & Berry</strong><span>this week's palette</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="palette" id="palette">
+  <div class="wrap">
+    <div class="palette-head">
+      <span class="eyebrow">Signature</span>
+      <h2>We stock by colour, not by category</h2>
+      <p>Every wall of buckets in the atelier is sorted by hue first — pick the mood, and we'll pick the stems.</p>
+    </div>
+    <div class="palette-row">
+      <a class="swatch-card sc-berry" href="#shop">
+        <span class="bloomcount">Ranunculus · Rose</span>
+        <div class="grain"></div>
+        <h3>Berry</h3>
+        <p>Deep wine, plum & black rose</p>
+      </a>
+      <a class="swatch-card sc-blush" href="#shop">
+        <span class="bloomcount">Peony · Anemone</span>
+        <div class="grain"></div>
+        <h3>Blush</h3>
+        <p>Soft pink, peach & cream</p>
+      </a>
+      <a class="swatch-card sc-gold" href="#shop">
+        <span class="bloomcount">Ranunculus · Craspedia</span>
+        <div class="grain"></div>
+        <h3>Marigold</h3>
+        <p>Amber, honey & ochre tones</p>
+      </a>
+      <a class="swatch-card sc-leaf" href="#atelier">
+        <span class="bloomcount">Eucalyptus · Fern</span>
+        <div class="grain"></div>
+        <h3>Botanical</h3>
+        <p>Olive, sage & dried fern</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <span class="eyebrow">This week's bouquets</span>
+        <h2>Three ways to say it in colour</h2>
+      </div>
+      <p>Hand-tied the morning of delivery, wrapped in our house paper and finished with a ribbon that matches the mood.</p>
+    </div>
+    <div class="shop-grid">
+      <div class="card k-blush">
+        <div class="imgwrap">
+          <img src="bouquet-1.jpg" alt="White anemones with eucalyptus, wrapped in cream paper">
+          <span class="pricepill">from Rs 4,200</span>
+        </div>
+        <div class="body">
+          <span class="kicker">Blush · Botanical</span>
+          <h3>Ivory Anemone</h3>
+          <p>White anemones with charcoal centres, softened with silver-dollar eucalyptus.</p>
+          <a href="#footer">Order this bouquet <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="card k-berry">
+        <div class="imgwrap">
+          <img src="bouquet-2.jpg" alt="Deep burgundy ranunculus and black rose in a ceramic vase">
+          <span class="pricepill">from Rs 5,800</span>
+        </div>
+        <div class="body">
+          <span class="kicker">Berry · Dramatic</span>
+          <h3>Midnight Ranunculus</h3>
+          <p>Wine-dark ranunculus and black rose, edged with gilded fern for contrast.</p>
+          <a href="#footer">Order this bouquet <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="card k-ivory">
+        <div class="imgwrap">
+          <img src="bouquet-3.jpg" alt="Soft pink peonies in a glass vase">
+          <span class="pricepill">from Rs 4,900</span>
+        </div>
+        <div class="body">
+          <span class="kicker">Blush · Classic</span>
+          <h3>Pale Peony</h3>
+          <p>Full, ruffled peonies in the softest pink — a single-flower statement.</p>
+          <a href="#footer">Order this bouquet <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="atelier">
+  <div class="blob blob-c"></div>
+  <div class="wrap atelier-grid">
+    <div class="atelier-art">
+      <img src="atelier.jpg" alt="The Fleur Iris atelier workbench, with buckets of hydrangea and dahlia sorted by colour">
+      <div class="ribbon"><strong>6am</strong><span>market run, every day</span></div>
+    </div>
+    <div class="atelier-copy">
+      <span class="eyebrow">The atelier</span>
+      <h2>Sorted by hue, arranged by hand</h2>
+      <p>Behind the counter, the shelves hold stock the way a painter holds a palette — hydrangea and dahlia sorted left to right from cream through blush to wine.</p>
+      <p>Nothing leaves the bench pre-planned. Each bouquet is built stem by stem against the colour you choose, so no two orders in a week look quite the same.</p>
+      <ul class="atelier-list">
+        <li><span class="num">01</span><div><strong>Market-fresh stems</strong><span>Sourced before sunrise, arranged before noon.</span></div></li>
+        <li><span class="num">02</span><div><strong>Colour-first design</strong><span>You choose the palette, we choose the flowers.</span></div></li>
+        <li><span class="num">03</span><div><strong>Hand-wrapped, same day</strong><span>Delivered across Islamabad within hours of cutting.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="blob blob-d"></div>
+  <div class="wrap">
+    <blockquote>"I asked for berry and marigold — no further brief — and it was the most colourful room in the house that day."</blockquote>
+    <cite>— A. Khan, repeat client</cite>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <h3>Fleur Iris</h3>
+        <p>Colour-led bouquets, hand-tied daily in Islamabad. Tell us the mood, we'll bring the palette.</p>
+        <div class="subscribe">
+          <input type="email" placeholder="Your email">
+          <button>Join</button>
+        </div>
+      </div>
+      <div class="fcol">
+        <h4>Shop</h4>
+        <a href="#palette">Shop by colour</a>
+        <a href="#shop">Bouquets</a>
+        <a href="#atelier">The atelier</a>
+      </div>
+      <div class="fcol">
+        <h4>Studio</h4>
+        <a href="#">Our story</a>
+        <a href="#">Weddings & events</a>
+        <a href="#">Wholesale</a>
+      </div>
+      <div class="fcol">
+        <h4>Visit</h4>
+        <a href="#">Islamabad, PK</a>
+        <a href="#">Open 8am – 7pm</a>
+        <a href="#">hello@fleuriris.co</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fleur Iris. All stems, all colours.</span>
+      <span>Instagram · Pinterest · WhatsApp</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
